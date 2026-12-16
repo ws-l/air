@@ -1,15 +1,14 @@
 """
 실습 02. TaskFlow API (@dag / @task) 와 XCom
 =============================================
-배울 것
 - 파이썬 함수에 @task 를 붙이면 그대로 태스크가 된다
 - 함수의 return 값은 XCom 으로 자동 저장되고, 다른 태스크의 인자로 넘기면 의존성이 자동 생성된다
 - multiple_outputs=True 로 dict 의 각 키를 개별 XCom 으로 저장
-- XCom 은 "작은 메타데이터"용! (큰 DataFrame 은 파일/DB 경로만 넘기기 → 실습 04)
+- XCom 은 "작은 메타데이터"용! (큰 DataFrame 은 파일/DB 경로만 넘기기 - 실습 04)
 
 해보기
-1) 실행 후 UI → 태스크 클릭 → XCom 탭에서 저장된 값 확인
-2) Trigger 시 params 의 n 값을 바꿔서 실행해 보기 (▶ 버튼 → 설정 입력)
+1) 실행 후 UI - 태스크 클릭 - XCom 탭에서 저장된 값 확인
+2) Trigger 시 params 의 n 값을 바꿔서 실행해 보기 (▶ 버튼 : 설정 입력)
 """
 
 import random
@@ -31,7 +30,7 @@ from airflow.sdk import Param, dag, task
 def taskflow_xcom():
     @task
     def generate_numbers(params=None) -> list[int]:
-        """params 로 받은 n 개의 난수를 만든다 → return 값이 XCom 에 저장됨"""
+        """params 로 받은 n 개의 난수를 만든다 - return 값이 XCom 에 저장됨"""
         n = params["n"]
         numbers = [random.randint(1, 100) for _ in range(n)]
         print(f"생성된 숫자 {n}개: {numbers}")

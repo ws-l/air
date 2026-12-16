@@ -1,7 +1,6 @@
 """
 실습 01. BashOperator 헬로월드
 ================================
-배울 것
 - DAG 파일의 기본 구조: DAG 객체 + 태스크(Operator) + 의존성(>>)
 - BashOperator로 셸 명령 실행
 - Jinja 템플릿 변수 ({{ ds }}, {{ run_id }}) 사용
@@ -45,7 +44,7 @@ with DAG(
 
     say_bye = BashOperator(
         task_id="say_bye",
-        bash_command='echo "끝! 다음은 02_taskflow_xcom 으로 가세요."',
+        bash_command='echo "종료"',
     )
 
     # 의존성: say_hello → show_context → say_bye

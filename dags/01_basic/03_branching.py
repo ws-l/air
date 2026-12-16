@@ -1,11 +1,10 @@
 """
 실습 03. 의존성과 분기 (@task.branch, trigger_rule)
 ====================================================
-배울 것
+
 - 리스트를 이용한 fan-out / fan-in 의존성: start >> [a, b] >> join
 - @task.branch: 반환한 task_id 의 경로만 실행하고 나머지는 skipped 처리
-- trigger_rule: 분기 뒤에 다시 합칠 때 기본값(all_success)이면 skip 때문에 멈춘다
-  → "none_failed_min_one_success" 로 해결
+- trigger_rule: 분기 뒤에 다시 합칠 때 기본값(all_success)이면 skip 때문에 멈춘다 - "none_failed_min_one_success" 로 해결
 
 해보기
 1) 여러 번 실행해서 Graph 뷰에서 어떤 경로가 skipped(분홍색) 되는지 관찰
