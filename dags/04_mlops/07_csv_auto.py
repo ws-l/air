@@ -1,4 +1,4 @@
-"""Airflow 3 실습 | XCom으로 데이터 식별자와 MLflow Run ID만 전달한다."""
+"""Airflow 3 실습 | XCom으로 데이터 식별자와 MLflow Run ID만 전달"""
 import re
 import subprocess
 from pathlib import Path
@@ -36,7 +36,7 @@ def csv_classification():
         # 실행마다 업로드 당시 확정한 데이터만 읽는다.
         data_id = get_current_context()["dag_run"].conf.get("data_id", "")
         if not isinstance(data_id, str) or not re.fullmatch(r"[0-9a-f]{64}", data_id):
-            raise ValueError("Streamlit의 학습 탭에서 CSV를 올려 실행하세요.")
+            raise ValueError("Streamlit의 학습 탭에서 CSV를 올려 실행.")
         return run_ml("validate", data_id)
 
     @task
