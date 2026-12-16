@@ -1,14 +1,13 @@
 """
-실습 04. 간단한 ETL: 데이터 생성 → pandas 변환 → CSV + SQLite 적재
+실습 04. 간단한 ETL: 데이터 생성 - pandas 변환 - CSV + SQLite 적재
 =====================================================================
-배울 것
 - Extract / Transform / Load 를 태스크로 나누는 이유 (실패 지점만 재실행 가능)
 - 큰 데이터는 XCom 이 아니라 "파일 경로"만 주고받기
-- 실행 날짜(ds)별로 파일을 나눠 저장 → 같은 날짜를 다시 돌려도 결과가 같다(멱등성)
+- 실행 날짜(ds)별로 파일을 나눠 저장 - 같은 날짜를 다시 돌려도 결과가 같다(멱등성)
 
 데이터
 - 외부 네트워크 없이 항상 동작하도록, 가상의 "온라인 쇼핑몰 주문" 데이터를 생성합니다.
-  (seed 를 날짜로 고정 → 같은 날짜는 항상 같은 데이터)
+  (seed 를 날짜로 고정 - 같은 날짜는 항상 같은 데이터)
 
 결과물 (기본: 저장소의 output/ 폴더)
 - output/raw/orders_<ds>.csv          : 원본
@@ -42,7 +41,7 @@ def _run_date() -> str:
 
 @dag(
     dag_id="04_simple_etl",
-    description="생성 데이터 → pandas 변환 → CSV/SQLite 적재",
+    description="생성 데이터 - pandas 변환 - CSV/SQLite 적재",
     start_date=pendulum.datetime(2026, 1, 1, tz="UTC"),
     schedule=None,
     catchup=False,
@@ -73,7 +72,7 @@ def simple_etl():
         path = OUTPUT_DIR / "raw" / f"orders_{ds}.csv"
         path.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(path, index=False)
-        print(f"[extract] {len(df)}행 저장 → {path}")
+        print(f"[extract] {len(df)}행 저장 - {path}")
         return str(path)  # XCom 에는 경로(문자열)만!
 
     @task
