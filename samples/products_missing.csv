@@ -1,0 +1,6 @@
+product,price,quantity
+A,1000,3
+B,2000,2
+C,,2
+D,1500,-1
+E,3000,1
