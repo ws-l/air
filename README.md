@@ -45,7 +45,7 @@ bash airflow-practice/start.sh --existing
 | `01_basic/02_taskflow_xcom.py` | 02번을 n=10으로 실행 | 태스크 간에 전달된 합계/평균·최댓값 |
 | `01_basic/03_branching.py` | 03번에서 force_path 선택 | 분기 하나만 실행되고 join에서 합류 |
 | `02_etl/04_simple_etl.py` | 04번 수동 실행 | 주문 500건을 정제하고 `output/warehouse.db`에 카테고리별 집계 저장 |
-| `02_etl/00_connected_dags.py` | `demo_01_extract`만 실행 | `demo_02_transform` → `demo_03_load` 순서로 자동 호출. 총매출 10,000 |
+| `02_etl/00_connected_dags.py` | `demo_01_extract`만 실행 | `demo_02_transform` - `demo_03_load` 순서로 자동 호출. 총매출 10,000 |
 | `03_schedule/05_schedule_catchup_retry.py` | 05번을 켜고 기다리기 | 첫 활성화 시 지난 3일분 처리. 각 실행에서 실패를 2회 재현한 뒤 세 번째 시도에 성공 |
 | `04_mlops/07_csv_auto.py` | 8501에서 iris 예제로 학습 | Airflow에서 태스크 3개 실행, 5000에서 MLflow 실험 확인, 8501에서 예측 |
 
